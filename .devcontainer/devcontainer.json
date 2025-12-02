@@ -1,0 +1,30 @@
+{
+    "name": "Laravel Docker Dev",
+    // 1. Beritahu VS Code untuk pakai docker-compose yang SUDAH ADA
+    "dockerComposeFile": [
+        "../docker-compose.yml"
+    ],
+    // 2. Pilih service mana yang mau dimasuki (Service PHP/App kamu)
+    "service": "app",
+    // 3. Folder kerja di DALAM container (Sesuai WORKDIR di Dockerfile)
+    "workspaceFolder": "/var/www/html",
+    // 4. Konfigurasi VS Code saat di dalam container
+    "customizations": {
+        "vscode": {
+            "settings": {
+                // Pakai PHP yang ada di container
+                "php.validate.executablePath": "/usr/local/bin/php"
+            },
+            // Install ekstensi otomatis DI DALAM container
+            "extensions": [
+                "bmewburn.vscode-intelephense-client", // PHP Intelephense
+                "onecentlin.laravel5-snippets", // Laravel Snippets
+                "onecentlin.laravel-blade", // Blade support
+                "bradlc.vscode-tailwindcss" // Tailwind CSS
+            ]
+        }
+    },
+    // 5. PENTING: Masuk sebagai user 'dockeruser' (UID 1000)
+    // Jangan masuk sebagai 'root' biar file gak terkunci!
+    "remoteUser": "dockeruser"
+}

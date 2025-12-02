@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # --- APLIKASI LARAVEL ---
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: laravel-app-image
+    container_name: laravel-app
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8000:80" # Akses web di localhost:8000
+      - "5173:5173" # Port untuk Vite (npm run dev)
+    volumes:
+      - ./src:/var/www/html:z
+    networks:
+      - laravel-net
+
+  # --- DATABASE MYSQL ---
+  db:
+    image: mysql:8.0
+    container_name: laravel-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: laravel_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: aghifari
+      MYSQL_USER: ghfr
+    volumes:
+      - ./dbdata:/var/lib/mysql:z
+    networks:
+      - laravel-net
+
+  # --- REDIS (Untuk Cache/Queue) ---
+  redis:
+    image: redis:alpine
+    container_name: laravel-redis
+    networks:
+      - laravel-net
+
+  # --- PHPMYADMIN ---
+  pma:
+    image: phpmyadmin/phpmyadmin
+    container_name: laravel-pma
+    links:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80" # Akses di localhost:8081
+    networks:
+      - laravel-net
+
+networks:
+  laravel-net:
+    driver: bridge
