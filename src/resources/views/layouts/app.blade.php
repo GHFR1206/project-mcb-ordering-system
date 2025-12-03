@@ -28,37 +28,36 @@
 <body class="bg-gray-50 font-sans text-gray-800">
 
     <div class="flex h-screen overflow-hidden">
-
         @include('components.sidebar')
+        <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
 
-        <main class="flex-1 flex flex-col h-screen overflow-hidden relative overflow-y-auto pt-7">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-10 shrink-0">
 
-            {{-- <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-10">
-                <button onclick="toggleSidebar()" class="md:hidden text-gray-500 hover:text-brand-red">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-
-                <div class="hidden md:flex items-center bg-gray-100 rounded-lg px-4 py-2 w-96">
-                    <i class="fas fa-search text-gray-400 mr-3"></i>
-                    <input type="text" placeholder="Cari pesanan, menu, atau pelanggan..."
-                        class="bg-transparent border-none outline-none text-sm w-full text-gray-600 placeholder-gray-400">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="md:hidden text-gray-500 hover:text-brand-red">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="font-bold text-gray-700 text-sm hidden md:block">
+                        Panel Admin
+                    </h2>
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <button class="relative p-2 text-gray-400 hover:text-gray-600 transition">
-                        <i class="fas fa-bell"></i>
+                    <div class="flex items-center gap-2 cursor-pointer">
+                        <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name ?? 'Admin' }}&background=DA291C&color=fff"
+                            class="w-8 h-8 rounded-full border border-gray-200">
                         <span
-                            class="absolute top-1 right-1 w-2 h-2 bg-brand-red rounded-full border border-white"></span>
-                    </button>
-                    <button class="md:hidden">
-                        <img src="https://ui-avatars.com/api/?name=A&background=DA291C&color=fff"
-                            class="w-8 h-8 rounded-full">
-                    </button>
+                            class="text-sm font-semibold text-gray-700 hidden md:block">{{ Auth::user()->name ?? 'Admin' }}</span>
+                    </div>
                 </div>
-            </header> --}}
+            </header>
 
-            {{ $slot }}
-        </main>
+            <main class="flex-1 overflow-y-auto p-6 scroll-smooth bg-gray-50">
+                {{ $slot }}
+            </main>
+
+        </div>
+    </div>
     </div>
 
 

@@ -13,7 +13,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Matikan pengecekan foreign key agar bisa truncate (bersihkan) tabel tanpa error
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         DB::table('products')->truncate();
         DB::table('categories')->truncate();
@@ -21,151 +20,248 @@ class DatabaseSeeder extends Seeder
 
         $now = Carbon::now();
 
+        $admin = DB::table('users')->insertGetId([
+            'name' => 'Ghifari Hamdanigiar',
+            'email' => 'aghifari1206@gmail.com',
+            'password' => '$2y$12$Z02qWHJuNe68bmGXT9TmWumtfSH7OTrMXlKxAPtxEw62UJQeM7IDW',
+            'created_at' => $now, 'updated_at' => $now
+        ]);
+
         // --- 1. INSERT KATEGORI ---
-        $categories = [
-            ['name' => 'Burger & Wraps', 'slug' => 'burger', 'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Double-Big-Mac-1:product-header-desktop?wid=830&hei=458&dpr=off'],
-            ['name' => 'Ayam & Nasi', 'slug' => 'chicken', 'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Chicken-McNuggets-10pc:product-header-desktop?wid=830&hei=458&dpr=off'],
-            ['name' => 'Minuman', 'slug' => 'drink', 'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Coca-Cola-Classic-Small:product-header-desktop?wid=830&hei=458&dpr=off'],
-            ['name' => 'Dessert', 'slug' => 'dessert', 'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-McFlurry-with-OREO-Cookies:product-header-desktop?wid=830&hei=458&dpr=off'],
-            ['name' => 'Camilan', 'slug' => 'snack', 'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Fries-Small:product-header-desktop?wid=830&hei=458&dpr=off'],
-        ];
+        // Kita simpan ID kategori ke variabel agar mudah dipanggil di produk
+        $catMainCourse = DB::table('categories')->insertGetId([
+            'name' => 'Main Course',
+            'slug' => 'main-course',
+            'image' => 'https://placehold.co/400x300/orange/white?text=Main+Course', // Placeholder
+            'is_active' => true,
+            'created_at' => $now, 'updated_at' => $now
+        ]);
 
-        foreach ($categories as $cat) {
-            DB::table('categories')->insert([
-                'name' => $cat['name'],
-                'slug' => $cat['slug'],
-                'image' => $cat['image'], // Pastikan kolom image ada di tabel categories, atau hapus baris ini
-                'is_active' => true,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
-        }
+        $catMinuman = DB::table('categories')->insertGetId([
+            'name' => 'Minuman',
+            'slug' => 'minuman',
+            'image' => 'https://placehold.co/400x300/blue/white?text=Minuman',
+            'is_active' => true,
+            'created_at' => $now, 'updated_at' => $now
+        ]);
 
-        // Ambil ID Kategori untuk Foreign Key
-        $catBurger = DB::table('categories')->where('slug', 'burger')->value('id');
-        $catChicken = DB::table('categories')->where('slug', 'chicken')->value('id');
-        $catDrink = DB::table('categories')->where('slug', 'drink')->value('id');
-        $catDessert = DB::table('categories')->where('slug', 'dessert')->value('id');
-        $catSnack = DB::table('categories')->where('slug', 'snack')->value('id');
+        $catDessert = DB::table('categories')->insertGetId([
+            'name' => 'Dessert', // Saya perbaiki ejaannya dari 'desert'
+            'slug' => 'dessert',
+            'image' => 'https://placehold.co/400x300/pink/white?text=Dessert',
+            'is_active' => true,
+            'created_at' => $now, 'updated_at' => $now
+        ]);
 
-        // --- 2. INSERT PRODUK ---
+        $catCamilan = DB::table('categories')->insertGetId([
+            'name' => 'Camilan',
+            'slug' => 'camilan',
+            'image' => 'https://placehold.co/400x300/yellow/white?text=Camilan',
+            'is_active' => true,
+            'created_at' => $now, 'updated_at' => $now
+        ]);
+
+        // --- 2. DATA PRODUK ---
         $products = [
-            // BURGER
+            // MAIN COURSE
             [
-                'category_id' => $catBurger,
-                'name' => 'Big Mac',
-                'slug' => 'big-mac',
-                'description' => 'Burger ikonik dengan dua lapis daging sapi, saus spesial, selada, keju, acar, dan bawang di roti wijen.',
-                'price' => 41000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Big-Mac-1:product-header-desktop?wid=830&hei=458&dpr=off',
+                'category_id' => $catMainCourse,
+                'name' => 'Nasi Goreng',
+                'slug' => 'nasi-goreng',
+                'price' => 10000,
+                'description' => 'Nasi yang digoreng dengan bumbu rempah spesial, sayuran, dan irisan bakso/sosis. Pilihan klasik yang selalu menggugah selera.',
             ],
             [
-                'category_id' => $catBurger,
-                'name' => 'Double Cheeseburger',
-                'slug' => 'double-cheeseburger',
-                'description' => 'Dua lapis daging sapi dengan dua lembar keju leleh, acar, saus tomat dan mustard.',
-                'price' => 36000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Double-Cheeseburger:product-header-desktop?wid=830&hei=458&dpr=off',
+                'category_id' => $catMainCourse,
+                'name' => 'Ayam Bakar',
+                'slug' => 'ayam-bakar',
+                'price' => 15000,
+                'description' => 'Potongan ayam yang dibakar dengan bumbu kecap manis pedas khas. Disajikan dengan sambal dan lalapan segar.',
             ],
             [
-                'category_id' => $catBurger,
-                'name' => 'McChicken',
-                'slug' => 'mcchicken',
-                'description' => 'Daging ayam olahan renyah dengan selada segar dan saus mayones istimewa.',
-                'price' => 28000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-McChicken-1:product-header-desktop?wid=830&hei=458&dpr=off',
-            ],
-
-            // AYAM
-            [
-                'category_id' => $catChicken,
-                'name' => 'PaNas 1 (Ayam Krispy)',
-                'slug' => 'panas-1-krispy',
-                'description' => 'Paket Nasi dengan 1 potong Ayam Krispy, Nasi hangat, dan Fruit Tea.',
-                'price' => 34500,
-                'image' => 'https://www.mcdonalds.co.id/uploads/menu/paket-panas-special.png',
+                'category_id' => $catMainCourse,
+                'name' => 'Ayam Goreng Madu',
+                'slug' => 'ayam-goreng-madu',
+                'price' => 17000,
+                'description' => 'Ayam yang digoreng hingga renyah, kemudian dilumuri dengan saus madu manis gurih yang unik.',
             ],
             [
-                'category_id' => $catChicken,
-                'name' => 'PaNas 2 (Ayam Spicy)',
-                'slug' => 'panas-2-spicy',
-                'description' => 'Paket puas dengan 2 potong Ayam Spicy, Nasi hangat, dan Fruit Tea.',
-                'price' => 52000,
-                'image' => 'https://www.mcdonalds.co.id/uploads/menu/paket-panas-2.png',
+                'category_id' => $catMainCourse,
+                'name' => 'Nasi Putih',
+                'slug' => 'nasi-putih',
+                'price' => 5000,
+                'description' => 'Seporsi nasi putih hangat sebagai pendamping ideal untuk lauk pauk pilihan Anda.',
             ],
             [
-                'category_id' => $catChicken,
-                'name' => 'McNuggets (6 pcs)',
-                'slug' => 'mcnuggets-6',
-                'description' => '6 potong ayam olahan yang digoreng kecoklatan renyah.',
-                'price' => 26000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Chicken-McNuggets-6pc:product-header-desktop?wid=830&hei=458&dpr=off',
+                'category_id' => $catMainCourse,
+                'name' => 'Sate Ayam',
+                'slug' => 'sate-ayam',
+                'price' => 18000,
+                'description' => 'Tusukan daging ayam yang dipanggang sempurna dan disiram dengan bumbu kacang yang kaya rasa.',
             ],
 
             // MINUMAN
             [
-                'category_id' => $catDrink,
-                'name' => 'Coca Cola',
-                'slug' => 'coca-cola',
-                'description' => 'Minuman bersoda rasa cola yang menyegarkan.',
-                'price' => 11000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Coca-Cola-Classic-Small:product-header-desktop?wid=830&hei=458&dpr=off',
+                'category_id' => $catMinuman,
+                'name' => 'Es Kopi Latte',
+                'slug' => 'es-kopi-latte',
+                'price' => 25000,
+                'description' => 'Kombinasi espresso, susu segar, dan sedikit pemanis yang disajikan dingin. Rasa kopi yang lembut dan creamy.',
             ],
             [
-                'category_id' => $catDrink,
-                'name' => 'Iced Coffee',
-                'slug' => 'iced-coffee',
-                'description' => 'Kopi susu dingin dari 100% biji kopi Arabika.',
-                'price' => 19000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Iced-Coffee-Medium:product-header-desktop?wid=830&hei=458&dpr=off',
+                'category_id' => $catMinuman,
+                'name' => 'Es Americano',
+                'slug' => 'es-americano',
+                'price' => 10000,
+                'description' => 'Espresso murni yang diencerkan dengan air dan disajikan dengan es. Rasa kopi yang kuat dan menyegarkan.',
             ],
             [
-                'category_id' => $catDrink,
-                'name' => 'Fanta Strawberry',
-                'slug' => 'fanta',
-                'description' => 'Minuman bersoda rasa stroberi.',
-                'price' => 11000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-fanta-orange-1:product-header-desktop?wid=830&hei=458&dpr=off', // Placeholder Fanta
+                'category_id' => $catMinuman,
+                'name' => 'Es Kopi Gula Aren',
+                'slug' => 'es-kopi-gula-aren',
+                'price' => 28000,
+                'description' => 'Perpaduan unik antara espresso, susu, dan sirup gula aren asli. Manis, gurih, dan kekinian.',
+            ],
+            [
+                'category_id' => $catMinuman,
+                'name' => 'Es Susu',
+                'slug' => 'es-susu',
+                'price' => 22000,
+                'description' => 'Susu segar dingin yang manis dan menyegarkan. Pilihan tepat untuk penyuka minuman non-kopi.',
+            ],
+            [
+                'category_id' => $catMinuman,
+                'name' => 'Es Teh Manis',
+                'slug' => 'es-teh-manis',
+                'price' => 17000,
+                'description' => 'Teh yang diseduh hangat dan disajikan dingin dengan takaran gula pas.',
+            ],
+            [
+                'category_id' => $catMinuman,
+                'name' => 'Es Teh Tawar',
+                'slug' => 'es-teh-tawar',
+                'price' => 15000, // Saya asumsikan harga beda sedikit atau sama (di list 17k digabung, disini dipisah agar jelas)
+                'description' => 'Teh yang diseduh hangat dan disajikan dingin tanpa pemanis tambahan.',
+            ],
+            [
+                'category_id' => $catMinuman,
+                'name' => 'Matcha',
+                'slug' => 'matcha',
+                'price' => 25000,
+                'description' => 'Minuman teh hijau Jepang (matcha) yang lembut dan sedikit pahit, disajikan dengan susu dan es.',
+            ],
+            [
+                'category_id' => $catMinuman,
+                'name' => 'Creamy Cocolatte',
+                'slug' => 'creamy-cocolatte',
+                'price' => 25000,
+                'description' => 'Minuman cokelat dingin yang kaya rasa, creamy, dan memanjakan lidah.',
             ],
 
             // DESSERT
             [
                 'category_id' => $catDessert,
-                'name' => 'McFlurry Oreo',
-                'slug' => 'mcflurry-oreo',
-                'description' => 'Soft ice cream vanilla dengan remahan biskuit Oreo.',
-                'price' => 14500,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-McFlurry-with-OREO-Cookies:product-header-desktop?wid=830&hei=458&dpr=off',
+                'name' => 'Waffle Ice Cream',
+                'slug' => 'waffle-ice-cream',
+                'price' => 20000,
+                'description' => 'Waffle hangat yang renyah di luar, lembut di dalam, disajikan dengan satu scoop es krim pilihan.',
             ],
             [
                 'category_id' => $catDessert,
-                'name' => 'Apple Pie',
-                'slug' => 'apple-pie',
-                'description' => 'Pie renyah berisi potongan buah apel dan kayu manis.',
-                'price' => 12500,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Baked-Hot-Apple-Pie:product-header-desktop?wid=830&hei=458&dpr=off',
+                'name' => 'Donut Chocolatte',
+                'slug' => 'donut-chocolatte',
+                'price' => 17000,
+                'description' => 'Donat empuk yang dilapisi glasur cokelat manis yang lezat.',
             ],
             [
                 'category_id' => $catDessert,
-                'name' => 'Chocolate Sundae',
-                'slug' => 'choco-sundae',
-                'description' => 'Es krim vanilla lembut dengan saus cokelat hangat.',
-                'price' => 12000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Hot-Fudge-Sundae:product-header-desktop?wid=830&hei=458&dpr=off',
+                'name' => 'Donut Vanilla',
+                'slug' => 'donut-vanilla',
+                'price' => 17000,
+                'description' => 'Donat empuk dengan glasur vanila klasik yang manis dan lembut.',
+            ],
+            [
+                'category_id' => $catDessert,
+                'name' => 'Chocolate Cake',
+                'slug' => 'chocolate-cake',
+                'price' => 20000,
+                'description' => 'Potongan kue cokelat yang moist dan padat, dengan lapisan cokelat lezat di atasnya.',
+            ],
+            [
+                'category_id' => $catDessert,
+                'name' => 'Cheesecake',
+                'slug' => 'cheesecake',
+                'price' => 20000,
+                'description' => 'Kue keju yang lembut dan creamy di atas alas remah biskuit.',
+            ],
+            [
+                'category_id' => $catDessert,
+                'name' => 'Ice Cream Matcha',
+                'slug' => 'ice-cream-matcha',
+                'price' => 15000,
+                'description' => 'Satu scoop es krim rasa teh hijau yang unik dan menyegarkan.',
+            ],
+            [
+                'category_id' => $catDessert,
+                'name' => 'Ice Cream Vanilla',
+                'slug' => 'ice-cream-vanilla',
+                'price' => 15000,
+                'description' => 'Satu scoop es krim rasa vanila klasik yang manis dan disukai semua kalangan.',
+            ],
+            [
+                'category_id' => $catDessert,
+                'name' => 'Ice Cream Strawberry',
+                'slug' => 'ice-cream-strawberry',
+                'price' => 15000,
+                'description' => 'Satu scoop es krim rasa stroberi yang asam manis segar.',
             ],
 
             // CAMILAN
             [
-                'category_id' => $catSnack,
-                'name' => 'French Fries (Medium)',
-                'slug' => 'fries-medium',
-                'description' => 'Kentang goreng legendaris McDonald\'s, renyah di luar lembut di dalam.',
-                'price' => 21000,
-                'image' => 'https://s7d1.scene7.com/is/image/mcdonalds/t-mcdonalds-Fries-Medium:product-header-desktop?wid=830&hei=458&dpr=off',
-            ]
+                'category_id' => $catCamilan,
+                'name' => 'Kentang Goreng',
+                'slug' => 'kentang-goreng',
+                'price' => 20000,
+                'description' => 'Potongan kentang yang digoreng hingga keemasan dan renyah. Disajikan dengan saus pilihan.',
+            ],
+            [
+                'category_id' => $catCamilan,
+                'name' => 'Dimsum',
+                'slug' => 'dimsum',
+                'price' => 25000,
+                'description' => 'Pilihan aneka dimsum yang dikukus hangat, disajikan dengan saus cocol pedas gurih.',
+            ],
+            [
+                'category_id' => $catCamilan,
+                'name' => 'Sushi Roll',
+                'slug' => 'sushi-roll',
+                'price' => 32000,
+                'description' => 'Gulungan nasi khas Jepang dengan isian sayuran, seafood, atau daging. Pilihan sushi yang praktis dan lezat.',
+            ],
+            [
+                'category_id' => $catCamilan,
+                'name' => 'Rujak Cireng',
+                'slug' => 'rujak-cireng',
+                'price' => 28000,
+                'description' => 'Cireng (olahan aci) yang digoreng hingga garing di luar dan kenyal di dalam, disajikan dengan bumbu rujak pedas manis.',
+            ],
+            [
+                'category_id' => $catCamilan,
+                'name' => 'Tahu Cabe Garam',
+                'slug' => 'tahu-cabe-garam',
+                'price' => 29000,
+                'description' => 'Potongan tahu yang digoreng garing, ditumis bersama irisan cabai, bawang putih, dan bumbu garam yang gurih pedas.',
+            ],
+            [
+                'category_id' => $catCamilan,
+                'name' => 'Mix Platter',
+                'slug' => 'mix-platter',
+                'price' => 47000,
+                'description' => 'Sajian lengkap berbagai camilan dalam satu piring: sosis, nugget, dan kentang goreng. Cocok untuk berbagi.',
+            ],
         ];
 
-        // Insert Batch Produk
+        // --- 3. INSERT BATCH PRODUK ---
         foreach ($products as $prod) {
             DB::table('products')->insert([
                 'category_id' => $prod['category_id'],
@@ -173,7 +269,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => $prod['slug'],
                 'description' => $prod['description'],
                 'price' => $prod['price'],
-                'image' => $prod['image'],
+                'image' => 'https://placehold.co/600x400/e2e8f0/475569?text=' . str_replace(' ', '+', $prod['name']), // Placeholder Image otomatis ada namanya
                 'is_available' => true,
                 'created_at' => $now,
                 'updated_at' => $now,

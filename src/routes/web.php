@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\MainpageController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -33,7 +35,17 @@ Route::middleware('auth')->group(function () {
     Route::delete('category/{category}/delete', [CategoryController::class, 'delete'])->name('category.delete');
     
     // ORDER
-    Route::get('/orders', [CategoryController::class, 'index'])->name('orders.index');
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('order/{order}/show',[OrderController::class, 'show'])->name('order.show');
+    Route::get('order/{order}/edit',[OrderController::class, 'edit'])->name('order.edit');
+    Route::put('order/{order}/update',[OrderController::class, 'update'])->name('order.update');
+
+    // INVOICE
+    Route::get('/invoice', [InvoiceController::class, 'index'])->name('invoices.index');
+    Route::get('/invoice/{order}/create', [InvoiceController::class, 'create'])->name('invoice.create');
+    Route::post('/invoice/{order}/store', [InvoiceController::class, 'store'])->name('invoice.store');
+    Route::get('/invoices/export/excel', [InvoiceController::class, 'exportExcel'])->name('invoices.export.excel');
+    Route::get('/invoices/export/pdf', [InvoiceController::class, 'exportPdf'])->name('invoices.export.pdf');
 
 });
 

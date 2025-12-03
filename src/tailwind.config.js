@@ -13,16 +13,19 @@ export default {
 
     theme: {
         extend: {
-            fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-            },
             colors: {
                 brand: {
-                    red: '#DA291C',    // Merah McD
-                    yellow: '#FFC72C', // Kuning McD
-                    dark: '#27251F',
-                    gray: '#f8f9fa',
+                    red: '#43302b',
+
+                    yellow: '#d4a373',
+
+                    dark: '#231709',
+
+                    gray: '#fefae0',
                 }
+            },
+            fontFamily: {
+                sans: ['Poppins', 'sans-serif'],
             },
             animation: {
                 'fade-in-up': 'fadeInUp 0.5s ease-out forwards',

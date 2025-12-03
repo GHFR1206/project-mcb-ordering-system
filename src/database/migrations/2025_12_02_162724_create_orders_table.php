@@ -15,9 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('order_number')->unique();
             $table->enum('dining_option',['dine_in', 'takeaway'])->default('dine_in');
+            $table->string('customer_email');
             $table->decimal('subtotal', 12, 2);
             $table->decimal('tax', 12, 2);
             $table->decimal('total_amount', 12, 2);
+            $table->text('note');
             $table->enum('status', ['pending', 'cancelled', 'completed'])->default('pending');
             $table->timestamps();
         });

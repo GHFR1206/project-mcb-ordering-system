@@ -47,7 +47,7 @@
             <div class="text-left space-y-3 mb-8 bg-gray-50 p-4 rounded-xl">
                 @foreach ($order->items as $item)
                     <div class="flex justify-between text-sm text-gray-700">
-                        <span><span class="font-bold">{{ $item->quantity }}x</span> {{ $item->product_name }}</span>
+                        <span><span class="font-bold">{{ $item->quantity }}x</span> {{ $item->product->name }}</span>
                         <span class="font-semibold">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</span>
                     </div>
                 @endforeach

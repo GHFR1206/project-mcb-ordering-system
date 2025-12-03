@@ -26,22 +26,18 @@
 
          <li>
              <a href="{{ route('orders.index') }}"
-                 class="{{ request()->routeIs('order.index') ? 'flex items-center gap-3 px-4 py-3 bg-red-50 text-brand-red rounded-xl font-semibold transition-colors' : 'flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium transition-colors group' }}">
+                 class="{{ request()->routeIs('orders.index') ? 'flex items-center gap-3 px-4 py-3 bg-red-50 text-brand-red rounded-xl font-semibold transition-colors' : 'flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium transition-colors group' }}">
                  <i class="fas fa-users w-5 group-hover:text-brand-red transition-colors"></i>
                  <span>Pemesanan</span>
              </a>
          </li>
-     </ul>
 
-     <div class="px-3 mt-8">
-         <p class="px-4 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Laporan</p>
-         <a href="#"
-             class="flex items-center gap-3 px-4 py-2 text-gray-500 hover:text-gray-900 rounded-xl font-medium text-sm">
-             <i class="fas fa-chart-line w-5"></i> Penjualan
-         </a>
-         <a href="#"
-             class="flex items-center gap-3 px-4 py-2 text-gray-500 hover:text-gray-900 rounded-xl font-medium text-sm">
-             <i class="fas fa-file-invoice w-5"></i> Invoice
-         </a>
-     </div>
+         <li>
+             <a href="{{ route('invoices.index') }}"
+                 class="{{ request()->routeIs('invoices.index') ? 'flex items-center gap-3 px-4 py-3 bg-red-50 text-brand-red rounded-xl font-semibold transition-colors' : 'flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium transition-colors group' }}">
+                 <i class="fas fa-file-invoice w-5 group-hover:text-brand-red transition-colors"></i>
+                 <span>Invoice</span>
+             </a>
+         </li>
+     </ul>
  </nav>

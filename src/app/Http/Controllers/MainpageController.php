@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Invoice;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
 
 class MainpageController extends Controller
 {
@@ -17,9 +19,7 @@ class MainpageController extends Controller
         return view('mainpage', compact('product', 'category'));
     }
 
-    public function dashboard(){
-        return view('admin.dashboard');
-    }
+    
 
     public function checkout(Request $request){
 
@@ -80,5 +80,45 @@ class MainpageController extends Controller
 
     public function completed(Order $order){
         return view('completed', compact('order'));
+    }
+
+    public function dashboard(){
+        $today = Carbon::today();
+
+        $todayRevenue = Invoice::whereDate('created_at', $today)->sum('amount_paid');
+        $todayOrders = Order::whereDate('created_at', $today)->count();
+        $totalMenu = Product::where('is_available', true)->count();
+        // Hitung total pelanggan unik berdasarkan email di tabel orders
+        $totalCustomers = Order::distinct('customer_email')->count('customer_email');
+
+        // 2. GRAFIK PENJUALAN (7 Hari Terakhir)
+        $chartLabels = [];
+        $chartData = [];
+
+        for ($i = 6; $i >= 0; $i--) {
+            $date = Carbon::now()->subDays($i);
+            $chartLabels[] = $date->format('d M'); // Label: 01 Dec
+            
+            // Ambil sum amount_paid dari invoice pada tanggal tersebut
+            $sum = Invoice::whereDate('created_at', $date->format('Y-m-d'))->sum('amount_paid');
+            $chartData[] = $sum;
+        }
+
+        // 3. MENU TERLARIS (Top 5 dari order_items)
+        $topProducts = OrderItem::select('product_id', DB::raw('SUM(quantity) as total_qty'))
+        ->with('product') // Load relasi ke tabel products
+        ->groupBy('product_id')
+        ->orderByDesc('total_qty')
+        ->limit(5)
+        ->get();
+
+        // 4. PESANAN TERBARU (5 Transaksi Terakhir)
+        $recentOrders = Order::latest()->limit(5)->get();
+
+        return view('admin.dashboard', compact(
+            'todayRevenue', 'todayOrders', 'totalMenu', 'totalCustomers',
+            'chartLabels', 'chartData', 
+            'topProducts', 'recentOrders'
+        ));
     }
 }

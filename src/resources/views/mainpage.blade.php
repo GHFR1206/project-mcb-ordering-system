@@ -76,7 +76,7 @@
             <div class="flex items-center justify-center gap-2 mb-4">
                 <h1 class="text-4xl font-black text-brand-red tracking-tight">
                     Mc<span
-                        class="bg-brand-yellow text-brand-red px-2 py-1 rounded-lg transform -skew-x-12 inline-block ml-1">Laravel</span>
+                        class="bg-brand-yellow text-brand-red px-2 py-1 rounded-lg transform -skew-x-12 inline-block ml-1">B</span>
                 </h1>
             </div>
 
@@ -158,50 +158,54 @@
             <p>Keranjang masih kosong nih.</p>
         </div>
 
-        <div class="overflow-y-auto p-6 space-y-6">
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-2">Catatan Pesanan (Opsional)</label>
-                <textarea id="input-customer-note" rows="2"
-                    class="w-full px-5 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-red focus:ring-0 resize-none text-sm"
-                    placeholder="Contoh: Jangan pedas, es sedikit, tanpa acar..."></textarea>
-            </div>
-        </div>
+        <form action="{{ route('mainpage.checkout') }}" method="POST">
+            @csrf
+            <input type="hidden" name="cart_data" id="cart-input-data">
 
-        <div id="cart-footer" class="border-t border-gray-100 p-6 bg-gray-50 hidden">
-            <div class="space-y-2 mb-6 text-sm">
-                <div class="flex justify-between text-gray-600"><span>Subtotal</span><span class="font-bold"
-                        id="cart-subtotal">Rp 0</span></div>
-                <div class="flex justify-between text-gray-600"><span>Pajak (10%)</span><span class="font-bold"
-                        id="cart-tax">Rp 0</span></div>
-                <div class="flex justify-between text-xl font-black text-gray-900 border-t border-gray-200 pt-2 mt-2">
-                    <span>Total</span><span class="text-brand-red" id="cart-grandtotal">Rp 0</span>
+            <input type="hidden" name="customer_email" id="form-customer-email">
+            <input type="hidden" name="dining_option" id="form-dining-option">
+            <input type="hidden" name="note" id="form-customer-note">
+
+
+            <div class="overflow-y-auto p-6 space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Catatan Pesanan (Opsional)</label>
+                    <textarea id="input-customer-note" name="note" rows="2"
+                        class="w-full px-5 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-red focus:ring-0 resize-none text-sm"
+                        placeholder="Contoh: Jangan pedas, es sedikit, tanpa acar..."></textarea>
                 </div>
             </div>
 
-            <form action="{{ route('mainpage.checkout') }}" method="POST">
-                @csrf
-                <input type="hidden" name="cart_data" id="cart-input-data">
 
-                <input type="hidden" name="customer_email" id="form-customer-email">
-                <input type="hidden" name="dining_option" id="form-dining-option">
-                <input type="hidden" name="note" id="form-customer-note">
+
+            <div id="cart-footer" class="border-t border-gray-100 p-6 bg-gray-50 hidden">
+                <div class="space-y-2 mb-6 text-sm">
+                    <div class="flex justify-between text-gray-600"><span>Subtotal</span><span class="font-bold"
+                            id="cart-subtotal">Rp 0</span></div>
+                    <div class="flex justify-between text-gray-600"><span>Pajak (10%)</span><span class="font-bold"
+                            id="cart-tax">Rp 0</span></div>
+                    <div
+                        class="flex justify-between text-xl font-black text-gray-900 border-t border-gray-200 pt-2 mt-2">
+                        <span>Total</span><span class="text-brand-red" id="cart-grandtotal">Rp 0</span>
+                    </div>
+                </div>
 
                 <button type="submit"
                     class="w-full py-4 bg-brand-red text-white rounded-xl font-bold text-lg shadow-lg hover:bg-red-700 transition-all flex items-center justify-center gap-3">
                     <span>Bayar Sekarang</span> <i class="fas fa-arrow-right"></i>
                 </button>
-            </form>
-        </div>
+        </form>
+    </div>
     </div>
 
     <header class="bg-white shadow-sm z-50 shrink-0 relative">
         <div class="px-6 py-4 flex justify-between items-center max-w-7xl mx-auto w-full">
             <div class="flex items-center gap-2 group cursor-pointer">
                 <i
-                    class="fas fa-hamburger text-2xl text-brand-red transform transition-transform group-hover:rotate-12"></i>
+                    class="fas fa-mug-saucer text-2xl text-brand-red transform transition-transform group-hover:rotate-12"></i>
                 <h1 class="text-2xl font-black text-brand-red tracking-tight">
                     Mc<span
-                        class="bg-brand-yellow text-brand-red px-2 py-0.5 rounded-md transform -skew-x-12 inline-block ml-1">Laravel</span>
+                        class="bg-brand-yellow text-brand-red px-2 py-0.5 rounded-md transform -skew-x-12 inline-block ml-1">B</span>
                 </h1>
             </div>
             <div class="relative">
@@ -233,11 +237,10 @@
                         <i
                             class="fas
                         @switch($c->slug)
-                            @case('burger') fa-hamburger @break
-                            @case('chicken') fa-drumstick-bite @break
-                            @case('drink') fa-coffee @break
+                            @case('main-course') fa-drumstick-bite @break
+                            @case('minuman') fa-coffee @break
                             @case('dessert') fa-ice-cream @break
-                            @case('snack') fa-cookie @break
+                            @case('camilan') fa-cookie @break
                             @default fa-hashtag
                         @endswitch
                         w-5"></i>
@@ -272,11 +275,13 @@
 
         let sessionData = {
             email: '',
-            dining_option: 'dine_in'
+            dining_option: 'dine_in',
+            note: '',
         };
 
+
+
         function startOrder(e) {
-            e.preventDefault();
 
             const emailEl = document.getElementById('input-customer-email');
             const diningEl = document.querySelector('input[name="dining_opt"]:checked');
@@ -290,12 +295,6 @@
             const email = emailEl.value;
             const dining = diningEl.value;
             const note = noteEl.value;
-
-            console.log("Data yang akan disimpan:", {
-                email,
-                dining,
-                note
-            });
 
             sessionData = {
                 email: email,
@@ -322,6 +321,32 @@
                 document.getElementById('welcome-modal').style.display = 'none';
             }
         }
+
+        // DEBUGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+        // function debugCheckout(e) {
+        //     // 1. STOP PROSES SUBMIT (REM TANGAN)
+        //     e.preventDefault();
+
+        //     console.group("🛑 DEBUGGING CHECKOUT DATA");
+
+        //     // 2. Cek Data di Local Storage
+        //     console.log("📂 Local Storage (mcd_session):", JSON.parse(localStorage.getItem('mcd_session')));
+        //     console.log("🛒 Local Storage (mcd_cart):", JSON.parse(localStorage.getItem('mcd_cart')));
+
+        //     // 3. Cek Data yang Siap Dikirim (Input Hidden)
+        //     console.log("📧 Input Hidden [Email]:", document.getElementById('form-customer-email').value);
+        //     console.log("🍽️ Input Hidden [Dining]:", document.getElementById('form-dining-option').value);
+        //     console.log("📝 Input Hidden [Note]:", document.getElementById('form-customer-note').value);
+        //     console.log("📝 Input Note:", document.getElementById('input-customer-note').value);
+        //     console.log("📝 Session Note:", note);
+        //     console.log("📝 Session Note2:", sessionData.note);
+        //     console.log("📦 Input Hidden [Cart Data]:", document.getElementById('cart-input-data').value);
+
+        //     console.groupEnd();
+
+        //     // Notifikasi visual
+        //     alert("Proses distop untuk debugging. Cek Inspect Element -> Console!");
+        // }
 
         function updateCheckoutForm() {
             if (sessionData) {
@@ -377,13 +402,11 @@
             });
         }
 
-        // Animasi CSS
         const style = document.createElement('style');
         style.innerHTML =
             `@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }`;
         document.head.appendChild(style);
 
-        // --- 3. HANDLERS ---
         function filterMenu(cat) {
             currentCategory = cat;
             document.getElementById('main-scroll').scrollTo({
@@ -412,7 +435,6 @@
             renderProducts();
         }
 
-        // --- 4. CART LOGIC ---
         function addToCart(id) {
             const product = allProducts.find(p => p.id === id);
             if (!product) return;
@@ -508,6 +530,15 @@
             renderProducts();
             saveAndRenderCart();
             checkSession();
+
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-bottom-right",
+                "timeOut": "3000",
+                "showMethod": "slideDown",
+                "hideMethod": "slideUp"
+            };
 
             @if (session('success'))
                 toastr.success("{{ session('success') }}");

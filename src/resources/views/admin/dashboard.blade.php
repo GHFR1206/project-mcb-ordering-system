@@ -1,201 +1,231 @@
 <x-app-layout>
-    <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex justify-between items-end mb-6">
-                <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Dashboard Overview</h1>
-                    <p class="text-gray-500 text-sm">Ringkasan performa restoran hari ini!</p>
-                </div>
-                <button
-                    class="bg-brand-red hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition flex items-center gap-2">
-                    <i class="fas fa-plus"></i> Tambah Menu
-                </button>
-            </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-xs font-semibold text-gray-400 uppercase">Total Pendapatan</p>
-                            <h3 class="text-2xl font-black text-gray-800 mt-1">Rp 12.5jt</h3>
-                        </div>
-                        <div class="p-2 bg-green-50 text-green-600 rounded-lg">
-                            <i class="fas fa-dollar-sign"></i>
-                        </div>
-                    </div>
-                    <span class="text-xs text-green-600 font-medium bg-green-50 px-2 py-1 rounded w-max">
-                        <i class="fas fa-arrow-up mr-1"></i> +12% dari kemarin
-                    </span>
-                </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-xs font-semibold text-gray-400 uppercase">Total Pesanan</p>
-                            <h3 class="text-2xl font-black text-gray-800 mt-1">145</h3>
-                        </div>
-                        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
-                            <i class="fas fa-shopping-bag"></i>
-                        </div>
-                    </div>
-                    <span class="text-xs text-blue-600 font-medium bg-blue-50 px-2 py-1 rounded w-max">
-                        <i class="fas fa-arrow-up mr-1"></i> +5 order baru
-                    </span>
-                </div>
-
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-xs font-semibold text-gray-400 uppercase">Menu Aktif</p>
-                            <h3 class="text-2xl font-black text-gray-800 mt-1">48</h3>
-                        </div>
-                        <div class="p-2 bg-brand-yellow/20 text-yellow-600 rounded-lg">
-                            <i class="fas fa-hamburger"></i>
-                        </div>
-                    </div>
-                    <span class="text-xs text-gray-500 font-medium">Update terakhir: 1 jam lalu</span>
-                </div>
-
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-xs font-semibold text-gray-400 uppercase">Pelanggan</p>
-                            <h3 class="text-2xl font-black text-gray-800 mt-1">2.4k</h3>
-                        </div>
-                        <div class="p-2 bg-purple-50 text-purple-600 rounded-lg">
-                            <i class="fas fa-user-friends"></i>
-                        </div>
-                    </div>
-                    <span class="text-xs text-purple-600 font-medium bg-purple-50 px-2 py-1 rounded w-max">
-                        +14 Member Baru
-                    </span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold text-gray-800">Analitik Penjualan</h3>
-                        <select
-                            class="text-xs border-gray-200 rounded-md text-gray-500 bg-gray-50 px-2 py-1 outline-none">
-                            <option>Minggu Ini</option>
-                            <option>Bulan Ini</option>
-                        </select>
-                    </div>
-                    <div class="h-64">
-                        <canvas id="salesChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-800 mb-4">Menu Terlaris 🔥</h3>
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <img src="https://placehold.co/100x100/orange/white?text=BM"
-                                class="w-12 h-12 rounded-lg object-cover">
-                            <div class="flex-1">
-                                <h4 class="font-bold text-sm text-gray-800">Big Mac</h4>
-                                <p class="text-xs text-gray-500">120 terjual</p>
-                            </div>
-                            <span class="font-bold text-sm text-gray-800">Rp 5.4jt</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <img src="https://placehold.co/100x100/red/white?text=P"
-                                class="w-12 h-12 rounded-lg object-cover">
-                            <div class="flex-1">
-                                <h4 class="font-bold text-sm text-gray-800">PaNas 1</h4>
-                                <p class="text-xs text-gray-500">98 terjual</p>
-                            </div>
-                            <span class="font-bold text-sm text-gray-800">Rp 3.7jt</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <img src="https://placehold.co/100x100/blue/white?text=MCF"
-                                class="w-12 h-12 rounded-lg object-cover">
-                            <div class="flex-1">
-                                <h4 class="font-bold text-sm text-gray-800">McFlurry Oreo</h4>
-                                <p class="text-xs text-gray-500">85 terjual</p>
-                            </div>
-                            <span class="font-bold text-sm text-gray-800">Rp 1.2jt</span>
-                        </div>
-                    </div>
-                    <button
-                        class="w-full mt-6 py-2 text-xs font-semibold text-brand-red border border-red-100 rounded-lg hover:bg-red-50 transition">
-                        Lihat Semua Menu
-                    </button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                <div class="p-5 border-b border-gray-100 flex justify-between items-center">
-                    <h3 class="font-bold text-gray-800">Pesanan Terbaru</h3>
-                    <a href="#" class="text-sm text-brand-red font-semibold hover:underline">Lihat
-                        Semua</a>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-gray-600">
-                        <thead class="bg-gray-50 text-xs uppercase font-semibold text-gray-500">
-                            <tr>
-                                <th class="px-6 py-4">ID Order</th>
-                                <th class="px-6 py-4">Pelanggan</th>
-                                <th class="px-6 py-4">Menu</th>
-                                <th class="px-6 py-4">Total</th>
-                                <th class="px-6 py-4">Status</th>
-                                <th class="px-6 py-4">Waktu</th>
-                                <th class="px-6 py-4">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100">
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="px-6 py-4 font-bold text-gray-800">#ORD-001</td>
-                                <td class="px-6 py-4">Budi Santoso</td>
-                                <td class="px-6 py-4 truncate max-w-xs">2x Big Mac, 1x Cola</td>
-                                <td class="px-6 py-4 font-semibold">Rp 105.000</td>
-                                <td class="px-6 py-4">
-                                    <span
-                                        class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold">Cooking</span>
-                                </td>
-                                <td class="px-6 py-4 text-gray-400">Baru saja</td>
-                                <td class="px-6 py-4">
-                                    <button class="text-gray-400 hover:text-brand-red transition"><i
-                                            class="fas fa-eye"></i></button>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="px-6 py-4 font-bold text-gray-800">#ORD-002</td>
-                                <td class="px-6 py-4">Siti Aminah</td>
-                                <td class="px-6 py-4 truncate max-w-xs">1x PaNas Spesial</td>
-                                <td class="px-6 py-4 font-semibold">Rp 42.000</td>
-                                <td class="px-6 py-4">
-                                    <span
-                                        class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">Completed</span>
-                                </td>
-                                <td class="px-6 py-4 text-gray-400">5 menit lalu</td>
-                                <td class="px-6 py-4">
-                                    <button class="text-gray-400 hover:text-brand-red transition"><i
-                                            class="fas fa-eye"></i></button>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="px-6 py-4 font-bold text-gray-800">#ORD-003</td>
-                                <td class="px-6 py-4">Joko Anwar</td>
-                                <td class="px-6 py-4 truncate max-w-xs">3x McFlurry Oreo</td>
-                                <td class="px-6 py-4 font-semibold">Rp 45.000</td>
-                                <td class="px-6 py-4">
-                                    <span
-                                        class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold">Cancelled</span>
-                                </td>
-                                <td class="px-6 py-4 text-gray-400">10 menit lalu</td>
-                                <td class="px-6 py-4">
-                                    <button class="text-gray-400 hover:text-brand-red transition"><i
-                                            class="fas fa-eye"></i></button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
+        <div class="mb-8">
+            <h1 class="text-2xl font-black text-gray-800">Dashboard Overview</h1>
+            <p class="text-sm text-gray-500">Ringkasan performa restoran hari ini!</p>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Pendapatan (Hari Ini)</p>
+                    <h3 class="text-2xl font-black text-gray-800 mt-1">Rp {{ number_format($todayRevenue, 0, ',', '.') }}
+                    </h3>
+                </div>
+                <div class="mt-4 flex items-center text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded w-max">
+                    <i class="fas fa-arrow-up mr-1"></i> Data Realtime
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Pesanan (Hari Ini)</p>
+                    <h3 class="text-2xl font-black text-gray-800 mt-1">{{ $todayOrders }}</h3>
+                </div>
+                <div class="mt-4 flex items-center text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded w-max">
+                    <i class="fas fa-shopping-bag mr-1"></i> Transaksi Masuk
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Menu Aktif</p>
+                    <h3 class="text-2xl font-black text-gray-800 mt-1">{{ $totalMenu }}</h3>
+                </div>
+                <div
+                    class="mt-4 flex items-center text-xs font-bold text-yellow-600 bg-yellow-50 px-2 py-1 rounded w-max">
+                    <i class="fas fa-hamburger mr-1"></i> Siap Dijual
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Pelanggan Unik</p>
+                    <h3 class="text-2xl font-black text-gray-800 mt-1">{{ number_format($totalCustomers) }}</h3>
+                </div>
+                <div
+                    class="mt-4 flex items-center text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded w-max">
+                    <i class="fas fa-users mr-1"></i> Total Email Terdata
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-bold text-gray-800">Analitik Penjualan (7 Hari Terakhir)</h3>
+                    <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded">Berdasarkan Invoice</span>
+                </div>
+                <div class="h-80 w-full">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="font-bold text-gray-800 mb-6 flex items-center gap-2">
+                    <i class="fas fa-fire text-brand-red"></i> Menu Terlaris
+                </h3>
+                <div class="space-y-5">
+                    @forelse($topProducts as $index => $item)
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-yellow flex items-center justify-center text-brand-red font-black text-sm">
+                                #{{ $index + 1 }}
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-800 text-sm">
+                                    {{ $item->product->name ?? 'Produk Terhapus' }}
+                                </h4>
+                                <p class="text-xs text-gray-500">{{ $item->total_qty }}x Terjual</p>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-center text-gray-400 text-sm">Belum ada data penjualan.</p>
+                    @endforelse
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                    <a href="{{ route('orders.index') }}" class="text-sm font-bold text-brand-red hover:underline">Lihat
+                        Semua Pesanan</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="font-bold text-gray-800">Pesanan Terbaru Masuk</h3>
+                <a href="{{ route('orders.index') }}"
+                    class="text-xs font-bold bg-gray-100 px-3 py-1 rounded-lg hover:bg-gray-200 transition">Lihat
+                    Semua</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-50 text-gray-500 font-bold uppercase text-xs">
+                        <tr>
+                            <th class="px-6 py-3">ID Order</th>
+                            <th class="px-6 py-3">Pelanggan</th>
+                            <th class="px-6 py-3">Total</th>
+                            <th class="px-6 py-3 text-center">Status</th>
+                            <th class="px-6 py-3 text-center">Waktu</th>
+                            <th class="px-6 py-3 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @foreach ($recentOrders as $order)
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="px-6 py-3 font-bold text-gray-800">
+                                    {{ $order->order_number }}
+                                </td>
+                                <td class="px-6 py-3">
+                                    {{ $order->customer_email ?? 'Guest' }}
+                                </td>
+                                <td class="px-6 py-3 font-bold text-gray-800">
+                                    Rp {{ number_format($order->total_amount, 0, ',', '.') }}
+                                </td>
+                                <td class="px-6 py-3 text-center">
+                                    @php
+                                        $statusColor = match ($order->status) {
+                                            'pending' => 'bg-yellow-100 text-yellow-800',
+                                            'paid' => 'bg-blue-100 text-blue-800',
+                                            'completed' => 'bg-green-100 text-green-800',
+                                            'cancelled' => 'bg-red-100 text-red-800',
+                                            default => 'bg-gray-100 text-gray-800',
+                                        };
+                                    @endphp
+                                    <span
+                                        class="px-3 py-1 rounded-full text-[10px] font-bold uppercase {{ $statusColor }}">
+                                        {{ $order->status }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-3 text-center text-gray-500">
+                                    {{ $order->created_at->diffForHumans() }}
+                                </td>
+                                <td class="px-6 py-3 text-center">
+                                    <a href="{{ route('order.show', $order->id) }}"
+                                        class="text-gray-400 hover:text-brand-red">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+
+            // Data dari Controller Laravel
+            const labels = @json($chartLabels);
+            const data = @json($chartData);
+
+            // Buat Gradient Merah
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(218, 41, 28, 0.5)'); // Brand Red transparant
+            gradient.addColorStop(1, 'rgba(218, 41, 28, 0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Pendapatan (Rp)',
+                        data: data,
+                        borderColor: '#DA291C', // Brand Red
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#DA291C',
+                        pointHoverBackgroundColor: '#DA291C',
+                        pointHoverBorderColor: '#fff',
+                        fill: true,
+                        tension: 0.4 // Garis lengkung halus
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Rp ' + new Intl.NumberFormat('id-ID').format(context.raw);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                borderDash: [2, 4],
+                                color: '#f0f0f0'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Rp ' + value / 1000 + 'k'; // Singkat angka
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
 </x-app-layout>
