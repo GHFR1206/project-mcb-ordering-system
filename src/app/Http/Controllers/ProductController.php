@@ -11,9 +11,39 @@ use Illuminate\Support\Facades\Storage as FacadesStorage;
 
 class ProductController extends Controller
 {
-    public function index () {
-        $product = Product::with('category')->get();
-        return view('admin.products.index', compact('product'));
+    public function index (Request $request) {
+      
+        $categories = Category::all();
+
+        $query = Product::with('category');
+        // dd($query);
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category_id', $request->category);
+        }
+
+        if ($request->filled('status')) {
+            $isActive = $request->status == 'active' ? 1 : 0;
+            $query->where('is_available', $isActive);
+        }
+
+        $sortColumn = $request->get('sort', 'created_at');
+        $sortDirection = $request->get('direction', 'desc');
+
+        $allowedSorts = ['name', 'category_id', 'price', 'is_available', 'created_at'];
+        
+        if (in_array($sortColumn, $allowedSorts)) {
+            $query->orderBy($sortColumn, $sortDirection);
+        }
+
+        $products = $query->get();
+    
+        return view('admin.products.index', compact('products', 'categories'));
+
     }
 
     public function create() {
@@ -26,7 +56,8 @@ class ProductController extends Controller
         if($request->hasFile('image')){
             $data['image'] = $request->file('image')->store('product_images','public');
         }
-        $newProduct = Product::create($data);
+        
+        Product::create($data);
 
         return redirect()->route('products.index')->with('success', 'Data berhasil ditambahkan!');
     }

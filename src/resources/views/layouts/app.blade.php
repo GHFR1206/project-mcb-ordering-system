@@ -31,9 +31,9 @@
 
         @include('components.sidebar')
 
-        <main class="flex-1 flex flex-col h-screen overflow-hidden relative overflow-y-auto">
+        <main class="flex-1 flex flex-col h-screen overflow-hidden relative overflow-y-auto pt-7">
 
-            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-10">
+            {{-- <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-10">
                 <button onclick="toggleSidebar()" class="md:hidden text-gray-500 hover:text-brand-red">
                     <i class="fas fa-bars text-xl"></i>
                 </button>
@@ -55,7 +55,7 @@
                             class="w-8 h-8 rounded-full">
                     </button>
                 </div>
-            </header>
+            </header> --}}
 
             {{ $slot }}
         </main>

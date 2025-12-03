@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [MainpageController::class,'index'])->name('mainpage.index');
 Route::get('/dashboard', [MainpageController::class, 'dashboard'])->name('mainpage.dashboard');
+Route::post('/dashboard/checkout',[MainpageController::class, 'checkout'])->name('mainpage.checkout');
+Route::get('/completed/{order}', [MainpageController::class, 'completed'])->name('mainpage.completed');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -24,9 +26,14 @@ Route::middleware('auth')->group(function () {
     
     // KATEGORI
     Route::get('/category', [CategoryController::class, 'index'])->name('category.index');
+    Route::get('/category/create',[CategoryController::class, 'create'])->name('category.create');
+    Route::post('category/store', [CategoryController::class, 'store'])->name('category.store');
+    Route::get('/category/{category}/edit', [CategoryController::class, 'edit'])->name('category.edit');
+    Route::put('/category/{category}/update', [CategoryController::class, 'update'])->name('category.update');
+    Route::delete('category/{category}/delete', [CategoryController::class, 'delete'])->name('category.delete');
     
     // ORDER
-    Route::get('/pesanan', [CategoryController::class, 'index'])->name('pesanan.index');
+    Route::get('/orders', [CategoryController::class, 'index'])->name('orders.index');
 
 });
 
