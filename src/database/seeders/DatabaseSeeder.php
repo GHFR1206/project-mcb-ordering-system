@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -21,9 +22,9 @@ class DatabaseSeeder extends Seeder
         $now = Carbon::now();
 
         $admin = DB::table('users')->insertGetId([
-            'name' => 'Ghifari Hamdanigiar',
-            'email' => 'aghifari1206@gmail.com',
-            'password' => '$2y$12$Z02qWHJuNe68bmGXT9TmWumtfSH7OTrMXlKxAPtxEw62UJQeM7IDW',
+            'name' => 'Admin',
+            'email' => 'admin@gmail.com',
+            'password' => Hash::make('admin123'),
             'created_at' => $now, 'updated_at' => $now
         ]);
 
